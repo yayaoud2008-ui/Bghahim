@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  --color-obsidian: #050505;
+  --color-night: #0a0a0c;
+  --color-graphite: #121216;
+  --color-ivory: #f5f2eb;
+  --color-starlight: #e7e3da;
+  --color-silver: #b5bac4;
+  --color-silver-dim: #7f8591;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #050505;
+  --bg-elevated: #0b0b0e;
+  --text-ivory: #f5f2eb;
+  --text-soft: #d9d5cc;
+  --text-silver: #a7adb8;
+  --line-hairline: rgba(214, 218, 226, 0.14);
+  --line-hairline-strong: rgba(235, 238, 244, 0.34);
+  --ease-celestial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  min-height: 100svh;
+}
+
+/* Display typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle hover glow reserved for celestial CTAs and featured cards */
+.celestial-glow {
+  transition:
+    box-shadow 400ms var(--ease-celestial),
+    border-color 300ms var(--ease-celestial),
+    background-color 300ms var(--ease-celestial),
+    color 300ms var(--ease-celestial),
+    transform 300ms var(--ease-celestial);
+}
+
+.celestial-glow:hover {
+  box-shadow: 0 0 28px rgba(226, 230, 240, 0.12);
+}
+
+.celestial-card-glow {
+  transition:
+    border-color 420ms var(--ease-celestial),
+    box-shadow 420ms var(--ease-celestial),
+    transform 420ms var(--ease-celestial);
+}
+
+.celestial-card-glow:hover {
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 24px rgba(210, 216, 228, 0.08);
+}
+
+/* Subtle slow reveal on scroll */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 950ms var(--ease-celestial),
+    transform 950ms var(--ease-celestial);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Delicate star twinkling (compositor-only opacity) */
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.star-twinkle {
+  animation: star-twinkle var(--twinkle-duration, 5s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+/* Occasional subtle shooting star */
+@keyframes shooting-star {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-26deg) scaleX(0.35);
+  }
+  2% {
+    opacity: 0.9;
+    transform: translate3d(-40px, 19px, 0) rotate(-26deg) scaleX(1);
+  }
+  9% {
+    opacity: 0;
+    transform: translate3d(-520px, 250px, 0) rotate(-26deg) scaleX(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-520px, 250px, 0) rotate(-26deg) scaleX(0.6);
+  }
+}
+
+.shooting-star {
+  width: 150px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(245, 242, 235, 0.95) 0%, rgba(195, 202, 214, 0.45) 40%, rgba(195, 202, 214, 0) 100%);
+  border-radius: 9999px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: shooting-star 14s linear infinite;
+}
+
+.shooting-star-secondary {
+  width: 110px;
+  animation-duration: 21s;
+  animation-delay: 7s;
+}
+
+/* Hero gentle ambient drift */
+@keyframes moon-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) scale(1.045);
+  }
+}
+
+.hero-moon-motion {
+  animation: moon-float 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .star-twinkle,
+  .shooting-star,
+  .hero-moon-motion {
+    animation: none !important;
+  }
+
+  .shooting-star {
+    display: none;
+  }
+
+  .celestial-glow,
+  .celestial-card-glow {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(181, 186, 196, 0.24);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(231, 227, 218, 0.42);
+}
